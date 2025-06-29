@@ -79,6 +79,7 @@ const SignupPage = () => {
     return newErrors;
   };
 
+
   // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -213,6 +214,11 @@ const SignupPage = () => {
                 name="phone_number"
                 value={formData.phone_number}
                 onChange={handleChange}
+                onKeyPress={(e) => {
+                    if (!/[0-9]/.test(e.key)) {
+                    e.preventDefault(); // Prevent non-numeric characters
+                    }
+                  }}
                 className={errors.phone_number ? 'error' : ''}
                 placeholder="e.g., 1234567890"
               />

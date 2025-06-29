@@ -4,7 +4,6 @@ import Dashboard from './pages/Dashboard';
 import MenuManagement from './pages/MenuManagement';
 import OrdersManagement from './pages/OrdersManagement';
 import ReservationManagement from './pages/ReservationManagement';
-import InventoryManagement from './pages/InventoryManagement';
 import Login from './pages/Login';
 import StaffManagement from './pages/StaffManagement';
 import DeliveryManagement from './pages/DeliveryManagement';
@@ -56,11 +55,6 @@ function App() {
           <Route path="/reservations" element={
             <ProtectedRoute>
               <ReservationManagement />
-            </ProtectedRoute>
-          } />
-          <Route path="/inventory" element={
-            <ProtectedRoute>
-              <InventoryManagement />
             </ProtectedRoute>
           } />
           <Route path="/staff" element={

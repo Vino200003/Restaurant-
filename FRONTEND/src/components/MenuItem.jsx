@@ -11,7 +11,7 @@ const MenuItem = ({ item }) => {
   const handleImageError = (e) => {
     e.target.src = defaultFoodImage;
   };
-  // Format price to always show 2 decimal places
+  
   const formattedPrice = parseFloat(item.price).toFixed(2);
   
   // Check if the item is already in the cart
@@ -22,7 +22,6 @@ const MenuItem = ({ item }) => {
         const token = localStorage.getItem('token');
         
         if (token) {
-          // For authenticated users, fetch cart from API
           try {
             const cartItems = await getCartItems();
             console.log('Got cart items from API:', cartItems);
@@ -34,12 +33,12 @@ const MenuItem = ({ item }) => {
               return;
             }
           } catch (apiError) {
-            console.error('Error checking database cart:', apiError);
+            console.error('Failed to retrieve cart items from the server', apiError);
             // Fall through to localStorage check if API fails
           }
         }
         
-        // For unauthenticated users or as fallback, check localStorage
+        // For unauthenticated users 
         const currentCart = JSON.parse(localStorage.getItem('cart')) || [];
         const existingItem = currentCart.find(cartItem => cartItem.id === item.menu_id);
         
@@ -117,16 +116,19 @@ const MenuItem = ({ item }) => {
         // Save updated cart to localStorage
         localStorage.setItem('cart', JSON.stringify(currentCart));
         
+
+
+        
         // Update quantity immediately to show controls
         setQuantity(newQuantity);
       }
       
-      // Dispatch custom event to notify other components (like Navbar) that cart has been updated
+      // notify other components (like Navbar) that cart has been updated
       const event = new Event('cartUpdated');
       window.dispatchEvent(event);
       console.log('Cart updated event dispatched for item:', item.menu_name, 'Action: added to cart');
       
-      // Reset adding state immediately
+      // Reset adding state immediately(currently in progress)
       setIsAddingToCart(false);
     } catch (error) {
       console.error('Error adding to cart:', error);
@@ -138,6 +140,7 @@ const MenuItem = ({ item }) => {
     }
   };
   
+  //user remove, update  items
   // Update item quantity
   const updateQuantity = async (newQuantity) => {
     // Prevent negative quantities
@@ -175,7 +178,7 @@ const MenuItem = ({ item }) => {
               await updateCartItem(cartItem.cart_item_id, newQuantity);
               console.log('Updated item quantity to', newQuantity, 'cart_item_id:', cartItem.cart_item_id);
             }
-            
+            //Add item
             // Update local state
             setQuantity(newQuantity);
           } else {
@@ -235,7 +238,7 @@ const MenuItem = ({ item }) => {
         }
       }
       
-      // Notify other components
+      // Notify other components(Navbar) that cart has been updated
       const event = new Event('cartUpdated');
       window.dispatchEvent(event);
       console.log('Cart updated event dispatched for item:', item.menu_name, 'New quantity:', newQuantity);
@@ -255,10 +258,12 @@ const MenuItem = ({ item }) => {
           alt={item.menu_name} 
           onError={handleImageError}
         />
+
         {item.status === 'out_of_stock' && (
           <div className="out-of-stock-badge">Out of Stock</div>
         )}
       </div>
+
       <div className="menu-item-content">
         <h3 className="menu-item-name">{item.menu_name}</h3>
         {item.description && (
@@ -269,20 +274,23 @@ const MenuItem = ({ item }) => {
           {item.subcategory_name && (
             <span className="menu-subcategory">{item.subcategory_name}</span>
           )}
-        </div>        <div className="menu-item-price-row">
+        </div>    
+        
+        {/*price & add to cart control */}
+          <div className="menu-item-price-row">
           <span className="menu-item-price">LKR {formattedPrice}</span>
           {item.status === 'available' ? (
             <div className="cart-control-container">
               {quantity > 0 ? (
                 <div className="menu-quantity-controls">
-                  <button 
+                  <button  //decrese
                     className="menu-quantity-btn"
                     onClick={() => updateQuantity(quantity - 1)}
                     aria-label="Decrease quantity"
                   >                    <span>-</span>
                   </button>
                   <span className="menu-quantity">{quantity}</span>
-                  <button 
+                  <button  //increase
                     className="menu-quantity-btn"
                     onClick={() => updateQuantity(quantity + 1)}
                     aria-label="Increase quantity"
@@ -290,8 +298,10 @@ const MenuItem = ({ item }) => {
                     <span>+</span>
                   </button>
                 </div>
+
               ) : (
-                <button 
+
+                <button //quantity < 0
                   className={`add-to-cart-btn ${isAddingToCart ? 'adding' : ''}`}
                   onClick={addToCart}
                   disabled={isAddingToCart}
@@ -304,7 +314,7 @@ const MenuItem = ({ item }) => {
                 </button>
               )}
             </div>
-          ) : (
+          ) : ( //item not available
             <button className="add-to-cart-btn disabled" disabled>
               Unavailable <i className="fas fa-ban"></i>
             </button>

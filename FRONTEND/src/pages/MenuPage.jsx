@@ -152,6 +152,7 @@ const MenuPage = () => {
                 All Items
               </button>
               
+              {/* select Category */}
               {categories.map(category => (
                 <button
                   key={category.category_code}

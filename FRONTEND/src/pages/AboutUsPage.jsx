@@ -130,26 +130,20 @@ const AboutUsPage = () => {
               <button 
                 className="cta-button reservation"
                 onClick={() => {
-                  if (window.navigateTo) {
-                    window.navigateTo('/reservation');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else {
+                
                     window.location.href = '/reservation';
                   }
-                }}
+                }
               >
                 Make a Reservation
               </button>
               <button 
                 className="cta-button menu"
                 onClick={() => {
-                  if (window.navigateTo) {
-                    window.navigateTo('/menu');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else {
+                  
                     window.location.href = '/menu';
                   }
-                }}
+                }
               >
                 View Our Menu
               </button>

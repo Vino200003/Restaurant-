@@ -10,7 +10,7 @@ const CheckoutPage = () => {
     address: '',
     city: '',
     zipCode: '',
-    zoneId: '', // Changed from gsDivision to zoneId
+    zoneId: '',
     deliveryNotes: '',
     paymentMethod: 'credit-card',
     cardName: '',
@@ -19,7 +19,7 @@ const CheckoutPage = () => {
     cardCVV: '',
     pickupDate: '',
     pickupTime: '',
-    tableNo: '' // Add tableNo for dine-in option
+    tableNo: '' 
   });
 
   // State for cart and order
@@ -91,7 +91,7 @@ const CheckoutPage = () => {
         setCart(cartItems);
       }
       
-      // Get delivery method from localStorage (set on the cart page)
+      // Get delivery method from localStorage 
       const storedDeliveryMethod = localStorage.getItem('deliveryMethod');
       if (storedDeliveryMethod) {
         setDeliveryMethod(storedDeliveryMethod);
@@ -157,7 +157,7 @@ const CheckoutPage = () => {
         }
       }
       
-      // Try to fetch user profile data
+      // Try to fetch user profile data address
       try {
         const userData = await getUserProfile();
         setUserProfile(userData);
@@ -201,7 +201,7 @@ const CheckoutPage = () => {
     fetchData();
   }, []);
 
-  // Calculate totals whenever cart or delivery method or delivery fee changes
+  // Calculate totals depends cart or delivery method or delivery fee changes
   useEffect(() => {
     const newSubtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
     setSubtotal(newSubtotal);
@@ -221,7 +221,9 @@ const CheckoutPage = () => {
     setTotal(newTotal);
   }, [cart, deliveryMethod, deliveryFee]);
   
-  // Effect to reset pickup time when date changes
+
+
+  // pickup 
   useEffect(() => {
     // Check if current time is no longer available when date changes
     if (formData.pickupDate && formData.pickupTime) {
@@ -237,6 +239,8 @@ const CheckoutPage = () => {
     }
   }, [formData.pickupDate]);
   
+
+  //Dinein
   // Fetch available tables when dine-in is selected
   useEffect(() => {
     if (deliveryMethod === 'dine-in') {
@@ -277,6 +281,7 @@ const CheckoutPage = () => {
             const allTables = await tablesResponse.json();
             console.log('All tables from fallback API call:', allTables);
             
+
             // Filter only available and active tables
             const availableTables = allTables.filter(
               table => (
@@ -307,6 +312,7 @@ const CheckoutPage = () => {
       setIsLoadingTables(false);
     }
   };
+
   // Handle input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -355,6 +361,7 @@ const CheckoutPage = () => {
       ...formData,
       [name]: value
     });
+    
     
     // Clear error when user types
     if (formErrors[name]) {

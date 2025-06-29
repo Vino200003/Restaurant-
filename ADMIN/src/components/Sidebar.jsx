@@ -42,11 +42,7 @@ function Sidebar() {
       path: '/reservations',
       icon: '📅'
     },
-    {
-      name: 'Inventory',
-      path: '/inventory',
-      icon: '📦'
-    },    {
+     {
       name: 'Staff Management',
       path: '/staff',
       icon: '👥'

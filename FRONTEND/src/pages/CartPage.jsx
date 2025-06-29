@@ -4,8 +4,7 @@ import Footer from '../components/Footer';
 import { getCartItems, updateCartItem, removeFromCart, clearCart } from '../utils/cartApi';
 import { useNavigate } from 'react-router-dom'; // Import for navigation
 
-// If you have an AuthContext, import it
-// import { AuthContext } from '../context/AuthContext';
+
 
 const CartPage = () => {
   const [cart, setCart] = useState([]);
@@ -15,17 +14,16 @@ const CartPage = () => {
   
   const navigate = useNavigate();
   
-  // If you have AuthContext, you can use it to check login status
-  // const { isAuthenticated, user } = useContext(AuthContext);
+  
 
-  // Load cart from database on component mount
+  // Initialize cart by fetching items from the database
   useEffect(() => {
     const loadCart = async () => {
       setIsLoading(true);
       setError(null);
       
       try {
-        // Check if user is authenticated (example - modify as needed)
+        // Check if user is authenticated
         const token = localStorage.getItem('token');
         if (!token) {
           console.log('User not authenticated, using localStorage cart');
@@ -59,9 +57,10 @@ const CartPage = () => {
     loadCart();
   }, []);
 
+
+
   // Calculate subtotal whenever cart items change
   useEffect(() => {
-    // Calculate subtotal
     const newSubtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
     setSubtotal(newSubtotal);
   }, [cart]);
@@ -70,6 +69,7 @@ const CartPage = () => {
   const formatPrice = (price) => {
     return parseFloat(price).toFixed(2);
   };
+
   // Proceed to checkout
   const proceedToCheckout = () => {
     if (cart.length === 0) {
@@ -80,6 +80,7 @@ const CartPage = () => {
     // Navigate to checkout page
     navigate('/checkout');
   };
+
     // Handle quantity change
   const handleQuantityChange = async (index, change) => {
     const item = cart[index];
@@ -89,6 +90,7 @@ const CartPage = () => {
     const token = localStorage.getItem('token');
     const isAuthenticated = !!token;
     
+    //add or remove item based on quantity
     if (isAuthenticated && item.cart_item_id) {
       try {
         // If quantity is 0 or less, remove item
@@ -97,6 +99,7 @@ const CartPage = () => {
           const updatedCart = cart.filter((_, i) => i !== index);
           setCart(updatedCart);
         } else {
+        
           // Update quantity in database
           await updateCartItem(item.cart_item_id, newQuantity);
           const updatedCart = [...cart];
@@ -122,7 +125,8 @@ const CartPage = () => {
       localStorage.setItem('cart', JSON.stringify(updatedCart));
     }
     
-    // Dispatch cart updated event for navbar counter
+
+    //  updated event for navbar counter
     window.dispatchEvent(new Event('cartUpdated'));
   };
 
@@ -156,6 +160,7 @@ const CartPage = () => {
     window.dispatchEvent(new Event('cartUpdated'));
   };
 
+
   // Clear entire cart
   const handleClearCart = async () => {
     // Check if authenticated
@@ -181,10 +186,13 @@ const CartPage = () => {
     window.dispatchEvent(new Event('cartUpdated'));
   };
 
+
   // Continue shopping
   const handleContinueShopping = () => {
     navigate('/menu');
   };
+
+
   if (isLoading) {
     return (
       <div className="cart-page">
@@ -234,6 +242,7 @@ const CartPage = () => {
     );
   }
 
+  //Empty cart case UI
   if (cart.length === 0) {
     return (
       <div className="cart-page">
