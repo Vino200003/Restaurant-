@@ -123,13 +123,24 @@ exports.updateKitchenStatus = (req, res) => {
       return res.status(400).json({ message: 'Invalid kitchen status value' });
     }
     
-    // Update order status
-    const query = `
-      UPDATE orders 
-      SET kitchen_status = ?, 
-          updated_at = NOW()
-      WHERE order_id = ?
-    `;
+    // If kitchen_status is Cancelled, also update order_status to Cancelled
+    let query, params;
+    if (kitchen_status === 'Cancelled') {
+      query = `
+        UPDATE orders 
+        SET kitchen_status = ?, 
+            order_status = 'Cancelled',
+            updated_at = NOW()
+        WHERE order_id = ?
+      `;
+    } else {
+      query = `
+        UPDATE orders 
+        SET kitchen_status = ?, 
+            updated_at = NOW()
+        WHERE order_id = ?
+      `;
+    }
     
     db.query(query, [kitchen_status, orderId], (err, result) => {
       if (err) {

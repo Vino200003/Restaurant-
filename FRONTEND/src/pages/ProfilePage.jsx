@@ -692,18 +692,17 @@ const ProfilePage = () => {
       
       // Call the cancelOrder API without the reason parameter
       await cancelOrder(cancelOrderId);
-      
-      // Update the order status in the local state
+        // Update both order_status and kitchen_status in the local state
       const updatedOrderHistory = orderHistory.map(order => 
         order.order_id === cancelOrderId 
-          ? {...order, order_status: 'Cancelled'} 
+          ? {...order, order_status: 'Cancelled', kitchen_status: 'Cancelled'} 
           : order
       );
       setOrderHistory(updatedOrderHistory);
       
       // If the selected order is the one being cancelled, update it too
       if (selectedOrder && selectedOrder.order_id === cancelOrderId) {
-        setSelectedOrder({...selectedOrder, order_status: 'Cancelled'});
+        setSelectedOrder({...selectedOrder, order_status: 'Cancelled', kitchen_status: 'Cancelled'});
       }
       
       // Close the modal and reset state

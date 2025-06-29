@@ -562,7 +562,7 @@ const ReservationPage = () => {  // Form state - remove contact information fiel
                       <option value="">Select a time</option>
                       {availableTimes.map((time, index) => {
                         const maxDuration = calculateMaxDuration(time);
-                        const limitedDuration = maxDuration < 180;
+                        const limitedDuration = maxDuration < 120;
                         
                         return (
                           <option key={index} value={time}>
@@ -644,8 +644,7 @@ const ReservationPage = () => {  // Form state - remove contact information fiel
                       <option value="60">1 hour</option>
                       <option value="90">1.5 hours</option>
                       <option value="120">2 hours</option>
-                      <option value="150">2.5 hours</option>
-                      <option value="180">3 hours</option>
+                      
                     </select>
                     {errors.duration && <span className="error-text">{errors.duration}</span>}
                   </div>

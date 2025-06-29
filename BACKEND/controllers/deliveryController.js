@@ -195,11 +195,10 @@ exports.updateDeliveryStatus = (req, res) => {
     // Additional fields to update based on status
     let additionalUpdate = '';
     const params = [dbStatus, orderId];
-    
-    if (dbStatus === 'Delivered') {
+      if (dbStatus === 'Delivered') {
       additionalUpdate = ', actual_delivery_time = NOW(), order_status = "Completed"';
     } else if (dbStatus === 'Canceled') {
-      additionalUpdate = ', order_status = "Cancelled"';
+      additionalUpdate = ', order_status = "Cancelled", kitchen_status = "Cancelled"';
     }
     
     // Update the order delivery status

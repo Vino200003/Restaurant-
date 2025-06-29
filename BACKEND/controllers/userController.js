@@ -51,6 +51,7 @@ exports.registerUser = async (req, res) => {
           return res.status(500).json({ message: 'Server error', error: err.message });
         }
 
+        //if the phone number already exists
         if (results.length > 0) {
           console.log('Phone number already in use');
           return res.status(400).json({ message: 'Phone number already in use' });
@@ -108,6 +109,8 @@ exports.registerUser = async (req, res) => {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 };
+
+
 
 // Login user
 exports.loginUser = async (req, res) => {
@@ -181,7 +184,9 @@ exports.loginUser = async (req, res) => {
   }
 };
 
-// Get current user's profile
+
+
+// Get current user's profile getUser
 exports.getCurrentUserProfile = async (req, res) => {
   console.log('Get current user profile endpoint accessed');
   console.log('User ID from token:', req.user.id);
@@ -350,6 +355,7 @@ exports.updateUserProfile = async (req, res) => {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 };
+
 
 // Update login function if present
 exports.login = (req, res) => {

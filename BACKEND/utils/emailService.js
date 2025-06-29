@@ -4,8 +4,8 @@ const nodemailer = require('nodemailer');
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: 'vino03work@gmail.com', // Restaurant Email
-    pass: 'psci fknz ikfu qwke' // App password
+    user: 'vinoshii03@gmail.com', // Restaurant Email
+    pass: 'pomt ocju fbcy ctif' // App password
   }
 });
 

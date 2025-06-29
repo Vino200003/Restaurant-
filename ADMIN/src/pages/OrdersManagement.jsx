@@ -254,13 +254,16 @@ function OrdersManagement() {
   const handleUpdateStatus = async (orderId, newStatus) => {
     try {
       await orderService.updateOrderStatus(orderId, newStatus);
-      
-      // Update local state
-      const updatedOrders = orders.map(order => 
-        order.order_id === orderId 
-          ? { ...order, order_status: newStatus } 
-          : order
-      );
+        // Update local state
+      const updatedOrders = orders.map(order => {
+        if (order.order_id === orderId) {
+          // If status is Cancelled, also update kitchen_status
+          return newStatus === 'Cancelled' 
+            ? { ...order, order_status: newStatus, kitchen_status: 'Cancelled' }
+            : { ...order, order_status: newStatus };
+        }
+        return order;
+      });
       
       setOrders(updatedOrders);
       setFilteredOrders(updatedOrders.filter(order => 
@@ -269,7 +272,11 @@ function OrdersManagement() {
       
       // If we're viewing this order in the modal, update it there too
       if (selectedOrder && selectedOrder.order_id === orderId) {
-        setSelectedOrder({ ...selectedOrder, order_status: newStatus });
+        // If status is Cancelled, also update kitchen_status in the modal
+        const updatedOrder = newStatus === 'Cancelled'
+          ? { ...selectedOrder, order_status: newStatus, kitchen_status: 'Cancelled' }
+          : { ...selectedOrder, order_status: newStatus };
+        setSelectedOrder(updatedOrder);
       }
       
       // Refresh order stats

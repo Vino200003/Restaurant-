@@ -1,9 +1,9 @@
 const db = require('../config/db');
 const reportUtils = require('../utils/reportUtils');
 
-/**
- * Generate a comprehensive sales report with timeline data
- */
+
+ //Generate a comprehensive sales report with timeline data
+ 
 exports.getSalesReport = async (req, res) => {
   try {
     const { startDate, endDate, aggregation = 'daily' } = req.query;

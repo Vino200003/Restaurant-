@@ -688,10 +688,10 @@ exports.cancelOrder = (req, res) => {
         message: `Cannot cancel order in ${order.order_status} status. Only orders in ${cancellableStatuses.join(' or ')} status can be cancelled.` 
       });
     }
-    
-    // Update order status to 'Cancelled'
+      // Update order status to 'Cancelled' and also update kitchen_status to 'Cancelled'
     const updateData = { 
       order_status: 'Cancelled', 
+      kitchen_status: 'Cancelled',
       updated_at: new Date()
     };
     

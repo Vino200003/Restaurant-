@@ -302,10 +302,16 @@ exports.updateOrderStatus = async (req, res) => {
     if (!validStatuses.includes(status)) {
       return res.status(400).json({ message: 'Invalid status value' });
     }
+      // If status is Cancelled, also update kitchen_status to Cancelled
+    const updateFields = status === 'Cancelled' 
+      ? 'UPDATE orders SET order_status = ?, kitchen_status = ?, updated_at = NOW() WHERE order_id = ?'
+      : 'UPDATE orders SET order_status = ?, updated_at = NOW() WHERE order_id = ?';
+      
+    const queryParams = status === 'Cancelled' 
+      ? [status, 'Cancelled', orderId]
+      : [status, orderId];
     
-    db.query('UPDATE orders SET order_status = ?, updated_at = NOW() WHERE order_id = ?', 
-      [status, orderId], 
-      (err, result) => {
+    db.query(updateFields, queryParams, (err, result) => {
         if (err) {
           console.error('Error updating order status:', err);
           return res.status(500).json({ message: 'Error updating order status', error: err.message });

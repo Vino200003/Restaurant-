@@ -122,7 +122,6 @@ const KitchenDashboard = ({ onLogout }) => {
   const handleRefresh = () => {
     fetchOrders();
   };
-
   // Update order status
   const updateOrderStatus = async (orderId, newStatus) => {
     try {
@@ -139,9 +138,15 @@ const KitchenDashboard = ({ onLogout }) => {
       }
       
       // Update local state to reflect the change
-      setOrders(orders.map(order => 
-        order.order_id === orderId ? { ...order, kitchen_status: newStatus } : order
-      ));
+      // If kitchen status is "Cancelled", also update order_status
+      setOrders(orders.map(order => {
+        if (order.order_id === orderId) {
+          return newStatus === 'Cancelled' 
+            ? { ...order, kitchen_status: newStatus, order_status: 'Cancelled' } 
+            : { ...order, kitchen_status: newStatus };
+        }
+        return order;
+      }));
     } catch (err) {
       console.error('Error updating order status:', err);
       setError('Failed to update order status. Please try again.');
