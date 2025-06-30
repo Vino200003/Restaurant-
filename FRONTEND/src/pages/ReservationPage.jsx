@@ -247,7 +247,7 @@ const ReservationPage = () => {  // Form state - remove contact information fiel
           duration: newDuration
         }));
         
-        // Determine closing time based on day of week
+        // Determine closing time based on day of week Validation
         const reservationDate = formData.date ? new Date(formData.date) : new Date();
         const dayOfWeek = reservationDate.getDay();
         const closingTime = dayOfWeek >= 1 && dayOfWeek <= 5 ? "10:00 PM" : "11:00 PM";
