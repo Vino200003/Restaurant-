@@ -16,6 +16,9 @@ function MenuManagement() {
   const [isLoading, setIsLoading] = useState(false);
   const [statusFilter, setStatusFilter] = useState('all'); // Add this state
   
+  // Add state for name validation error
+  const [nameError, setNameError] = useState('');
+  
   // State for forms
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -113,6 +116,11 @@ function MenuManagement() {
   const handleAddItem = async () => {
     try {
       // Basic client-side validation
+      if (nameError) {
+        notify('Please fix the name error before submitting.', 'error');
+        return;
+      }
+      
       if (!newItem.menu_name || !newItem.price || !newItem.category_code) {
         notify('Menu name, price, and category are required fields', 'error');
         return;
@@ -160,6 +168,11 @@ function MenuManagement() {
     if (!currentItem) return;
     
     try {
+      if (nameError) {
+        notify('Please fix the name error before saving.', 'error');
+        return;
+      }
+      
       // First validate required fields
       if (!currentItem.menu_name || !currentItem.price) {
         notify('Menu name and price are required', 'error');
@@ -470,6 +483,30 @@ function MenuManagement() {
     setIsEditModalOpen(true);
   };
 
+  // Handle name change with validation
+  const handleNameChange = (e, isEdit = false) => {
+    const newName = e.target.value;
+    const itemToCheck = isEdit ? currentItem : newItem;
+    
+    // Check if name already exists in menuItems
+    const nameExists = menuItems.some(item => 
+      item.menu_name.toLowerCase() === newName.toLowerCase() && 
+      item.menu_id !== (isEdit ? itemToCheck.menu_id : null)
+    );
+    
+    if (nameExists) {
+      setNameError('This menu item name already exists. Please choose a different name.');
+    } else {
+      setNameError('');
+    }
+    
+    if (isEdit) {
+      setCurrentItem({...currentItem, menu_name: newName});
+    } else {
+      setNewItem({...newItem, menu_name: newName});
+    }
+  };
+
   return (
     <div className="menu-management-container">
       <Sidebar />
@@ -752,11 +789,15 @@ function MenuManagement() {
                 <input 
                   type="text" 
                   value={newItem.menu_name}
-                  onChange={(e) => setNewItem({...newItem, menu_name: e.target.value})}
+                  onChange={(e) => handleNameChange(e)}
                   placeholder="Enter item name"
+                  maxLength={15}
+                  className={nameError ? 'input-error' : ''}
                 />
+                {nameError && <div className="error-message">{nameError}</div>}
               </div>
               
+            
               <div className="form-row">
                 <div className="form-group">
                   <label>Price</label>
@@ -866,8 +907,11 @@ function MenuManagement() {
                 <input 
                   type="text" 
                   value={currentItem.menu_name || ''}
-                  onChange={(e) => setCurrentItem({...currentItem, menu_name: e.target.value})}
+                  onChange={(e) => handleNameChange(e, true)}
+                  maxLength={100}
+                  className={nameError ? 'input-error' : ''}
                 />
+                {nameError && <div className="error-message">{nameError}</div>}
               </div>
               
               <div className="form-row">
